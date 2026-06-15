@@ -1,0 +1,37 @@
+{
+  "name": "up-pkg",
+  "version": "0.0.2",
+  "description": "版本号自动升级 CLI 工具",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "up-pkg": "./dist/index.js"
+  },
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "bump": "tsx src/index.ts --bump",
+    "build": "bun run bump && tsc",
+    "dev": "tsc --watch"
+  },
+  "keywords": [
+    "version",
+    "bump",
+    "semver"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.7.0"
+  }
+}
